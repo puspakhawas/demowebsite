@@ -1,8 +1,152 @@
 <!DOCTYPE html>
-<html>
-    <head></head>
-    <body>
-        <p>This is website.</p>
-        <p> Honey is gay</p>
-    </body>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Honey × Puspa</title>
+<meta name="description" content="A private page for Puspa, from Honey." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Soft ambient gradient blobs, purely decorative -->
+<div id="ambient" aria-hidden="true"><span class="blob-a"></span><span class="blob-b"></span></div>
+
+<!-- Ambient floating hearts, purely decorative -->
+<div id="hearts" aria-hidden="true"></div>
+
+<audio id="bg-music" loop preload="auto">
+  <source src="riskitall.mp3" type="audio/mpeg" />
+</audio>
+<button id="music-toggle" type="button" aria-label="Mute music" aria-pressed="false">
+  <svg id="music-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 18V5l12-2v13"/>
+    <circle cx="6" cy="18" r="3"/>
+    <circle cx="18" cy="16" r="3"/>
+  </svg>
+  <svg id="music-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+    <path d="M9 18V5l12-2v13"/>
+    <circle cx="6" cy="18" r="3"/>
+    <circle cx="18" cy="16" r="3"/>
+    <path d="M2 2l20 20"/>
+  </svg>
+</button>
+
+<div id="app">
+
+  <!-- LOGIN (simple front-end password gate) -->
+  <section class="scene active" id="scene-login">
+    <p class="eyebrow utility">a private page for</p>
+    <h1 class="brandmark"><span class="him">Honey</span><span class="amp">&times;</span><span class="her">Puspa</span></h1>
+    <p class="tagline">before you come in, prove it's you</p>
+
+    <div class="card">
+      <div class="envelope">
+        <div class="seal" id="seal">H&amp;P</div>
+      </div>
+      <form id="login-form" autocomplete="off">
+        <div class="field">
+          <label for="password">password</label>
+          <div class="pw-wrap">
+            <input type="password" id="password" placeholder="your password" required autocomplete="off" />
+            <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Show password" aria-pressed="false">
+              <svg id="pw-icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1.5 12s4-7 10.5-7 10.5 7 10.5 7-4 7-10.5 7-10.5-7-10.5-7z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg id="pw-icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <path d="M3 3l18 18"/>
+                <path d="M10.6 5.2A10.9 10.9 0 0 1 12 5c6.5 0 10.5 7 10.5 7a13.5 13.5 0 0 1-3.1 3.9M6.6 6.6C3.6 8.4 1.5 12 1.5 12s4 7 10.5 7a10.4 10.4 0 0 0 4.4-.9"/>
+                <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button class="btn" type="submit">Open this for me</button>
+        <p class="error-msg" id="login-error">&nbsp;</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="scene" id="scene-quiz">
+    <p class="eyebrow utility">just a few things only you'd know</p>
+    <div class="progress" id="progress"></div>
+
+    <div class="card">
+      <div id="q-body">
+        <p class="q-index" id="q-index">Question 1 of 6</p>
+        <h2 class="q-text" id="q-text">—</h2>
+
+        <div id="q-input-area"></div>
+
+        <p class="error-msg" id="quiz-error">&nbsp;</p>
+      </div>
+
+      <div id="romantic-line">
+        <span class="rl-heart">&#10084;</span>
+        <p id="romantic-line-text"></p>
+        <div class="rl-timer"><div class="rl-timer-fill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVEAL — his side, the letter, her side -->
+  <section class="scene" id="scene-reveal">
+    <p class="eyebrow utility">for puspa</p>
+
+    <div class="reveal-layout">
+
+      <!-- his side -->
+      <div class="photo-panel panel-him">
+        <span class="panel-tag utility">honey</span>
+        <div class="photo-box">
+          <div class="gallery-dots" id="gallery-dots-left"></div>
+          <div id="gallery-images-left"></div>
+          <div class="photo-fallback" id="photo-fallback-left" style="display:none;">
+            <span class="fb-heart">&#10084;</span>
+            pictures go here
+            <small>edit the "photos" array in script.js</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- the letter, meeting in the middle -->
+      <div class="letter-card">
+        <p class="to">a letter, for you</p>
+        <p>From the cafe where it all started, to "Carrots" saved quietly in my phone, to "babu" — the first nickname I ever gave you. Every small thing became a reason to love you more.</p>
+        <p>I get dramatic, you get jealous, I apologize first, you steal my food and swear you weren't hungry — and somehow all of it is my favorite thing about us. Here's to infinite memories, always, with you.</p>
+        <p class="sign">Yours, always &mdash; Honey</p>
+      </div>
+
+      <!-- her side -->
+      <div class="photo-panel panel-her">
+        <span class="panel-tag utility">puspa</span>
+        <div class="photo-box">
+          <div class="gallery-dots" id="gallery-dots-right"></div>
+          <div id="gallery-images-right"></div>
+          <div class="photo-fallback" id="photo-fallback-right" style="display:none;">
+            <span class="fb-heart">&#10084;</span>
+            pictures go here
+            <small>edit the "photos" array in script.js</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <p class="hint">happy scrolling through forever with you</p>
+  </section>
+
+</div>
+
+<div id="toast">
+  <span class="toast-title">wrong, love</span>
+  <span id="toast-text"></span>
+</div>
+
+<script src="script.js"></script>
+</body>
 </html>
